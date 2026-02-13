@@ -1,0 +1,6 @@
+config {
+  type: "declaration",
+  schema: "raw",
+  name: "retail_sales_ext",
+  description: "External table in raw schema pointing to GCS CSV"
+}

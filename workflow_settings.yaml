@@ -1,0 +1,5 @@
+defaultProject: qwiklabs-gcp-03-843887d8299c
+defaultDataset: struct
+defaultLocation: US
+defaultAssertionDataset: dataform_assertions
+dataformCoreVersion: 3.0.37

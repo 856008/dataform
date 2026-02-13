@@ -1,0 +1,48 @@
+config {
+  type: "table",
+  schema: "serve",
+  name: "retail_sales_serve",
+  description: "Serve: final BI-ready retail sales data, sourced from struct stage",
+  bigquery: {
+    partitionBy: "order_date",
+    clusterBy: ["region", "category"]
+  },
+  tags: ["retail", "serve", "daily"],
+  dependOnDependencyAssertions: true
+}
+
+SELECT
+  order_id,
+  order_date,
+  order_year,
+  order_month,
+  order_quarter,
+  customer_id,
+  customer_name,
+  customer_city,
+  customer_state,
+  region,
+  product_id,
+  product_name,
+  category,
+  sub_category,
+  quantity,
+  unit_price,
+  discount,
+  gross_revenue,
+  net_revenue,
+  discount_amount,
+  payment_method,
+  ship_mode,
+  ship_date,
+  ship_days,
+  ingestion_timestamp
+
+FROM
+  ${ref("retail_sales_stage")}
+
+-- Final validation: only serve clean, positive-revenue records
+WHERE
+  net_revenue IS NOT NULL
+  AND net_revenue >= 0
+  AND quantity   > 0
